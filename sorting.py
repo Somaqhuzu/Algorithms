@@ -44,7 +44,19 @@ def bubble_sort(array:list):
                 array[j + 1] = m
     return array
 
-
+def insert_sort(array:list):
+    """
+    Decrease and Conquer
+    """
+    n = len(array)
+    for i in range(1,n):
+        v = array[i]
+        j = i - 1
+        while (j>=0 and array[j] > v):
+            array[j + 1] = array[j]
+            j = j - 1
+        array[j + 1] = v
+    return array
 def merge_sort(array:list):
     """
     Divide and conquer approach
