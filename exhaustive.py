@@ -1,23 +1,32 @@
+from collections import deque
+
 """
-Contains ssolution to problems that may require exhaustive searches, such as knapstack,travelling salesman and their
+Contains solutions to problems that may require exhaustive searches, such as knapstack,travelling salesman and their
 derivatives etc
 """
 
-def generatePowerSet(array:set):
+def generatePowerSet(array:deque):
     n = len(array)
-    p_set = [[]] #empty set is an element of every set
-    for element in array:
-        e_set = [element]
-        c_copy = shallow_copy(e_set)
-        p_set.append(c_copy)
-        for sub_elem in array:
-            if sub_elem == element:
-                continue
-            e_set.append(sub_elem)
-            c_copy = shallow_copy(e_set)
-            p_set.append(c_copy)
-    return p_set
+    if( n == 0):
+        return [[]]
+    elem = array[0]
+    sub_p_set = generatePowerSet(array[1:])
+    p_set = [[elem] + subset for subset in sub_p_set]
+    return sub_p_set + p_set
 
+def generatePermutations(array:deque):
+    n = len(array)
+    if (n == 0):
+        return [[]]
+    results = []
+    for i in range(n):
+        start = array[i]
+        rest = array[:i] + array[i+1:]
+        for perm in generatePermutations(rest):
+            results.append([start] + perm)
+    return results
+
+    
 def shallow_copy(array:list):
     c_array = []
     for element in array:
