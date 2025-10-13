@@ -1,33 +1,37 @@
 import java.util.Scanner;
-public class Pricing{
-    public static void main(String[] women){
-        int bounds = 100000;
-        double[] matrix = new double[bounds];
-        int num_elements = 0;
+
+public class Pricing {
+    static long f(long K) {
+        long sum = 0;
+        long j = 1;
+
+        while (j < K) { 
+            /*grouping j's giving out the same quotient
+             * Decrease by Variable Constant
+            */
+            long q = K / j; //smallest j to give quotient q
+            long nextJ = K / q;  // highest j where floor(K/j) == q
+
+            long count = nextJ - j + 1;
+            long rangeSum = (j + nextJ) * count / 2; // sum of j..nextJ
+
+            sum += q * rangeSum;
+            j = nextJ + 1;
+        }
+        return sum;
+    }
+
+    public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        double max =input.nextDouble();
+        long max = input.nextLong();
         input.close();
-        int l_index =0;
-        for (int i = 1;i< bounds;i++){
-            for (int j =1;j< bounds;j++){
-                if(j == 1){
-                    matrix[j] = j * (i/j);
-                    continue;
-                }
-                matrix[j] = matrix[j-1] + j * (i/j);
-                if(matrix[j] > max){
-                    l_index = j;
-                    break;
-                }
-                if( i == j){
-                    num_elements += 1;
-                    break;
-                }
-            }
-            if(max < matrix[l_index]){
-                break;
-            }
-        } 
-        System.out.println(num_elements+2);
+
+        long K = 1;
+        while (true) {
+            long cost = f(K);
+            if (cost > max) break;
+            K++;
+        }
+        System.out.println(K);
     }
 }
