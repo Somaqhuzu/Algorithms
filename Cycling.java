@@ -6,21 +6,28 @@ public class Cycling{
         Scanner input = new Scanner(System.in);
         int numInputs = input.nextInt();
         int[] stops = new int[numInputs];
-        for(int i = numInputs - 1; i > -1; i--){ //Reverse Order;
+        for(int i = 0; i < numInputs; i++){ //Reverse Order;
             stops[i] = input.nextInt();
         }
         HashMap<Integer,Integer> map = new HashMap<>();
         input.close();
-        updateMap(map,stops,0);
+        int max = updateMap(map,stops,0);
+    
+        System.out.println(max);
     }
 
 
-    public static void updateMap(HashMap<Integer,Integer> map,int[] stops, int initial){
-        int n = stops.length;
-        if(n == initial){
-            return;
+    public static int updateMap(HashMap<Integer,Integer> map,int[] stops, int initial){
+        int maxSoFar = 0;
+        int maxEndingHere = 0;
+
+        for (int i = 0; i < stops.length; i++) {
+            maxEndingHere = Math.max(0, maxEndingHere + stops[i]);  // extend or start new
+            maxSoFar = Math.max(maxSoFar, maxEndingHere);            // track global max
+            map.put(i, maxEndingHere); // optional: store the best sum ending at index i
+            }
+
+            return maxSoFar;
         }
-
-        
-    }
+    
 }
